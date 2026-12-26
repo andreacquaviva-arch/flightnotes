@@ -1,0 +1,8 @@
+FLIGHT NOTES — app web installabile (funziona offline, senza Claude)
+
+1) Pubblica la cartella su un indirizzo HTTPS (es. GitHub Pages, Netlify, Cloudflare Pages).
+   Su GitHub: crea un repository, carica TUTTI i file di questa cartella (mantieni la sottocartella lib/),
+   poi Settings > Pages > Deploy from a branch > main / root.
+2) Apri l'indirizzo con Safari su iPhone > Condividi > "Aggiungi a Home".
+3) Apri l'app una volta con la rete attiva: da quel momento funziona anche offline.
+4) Ogni giorno: scegli il PDF dell'OFP, compila On Duty, FO, cabin crew, EPax (STD/STA arrivano dall'OFP), Genera, Salva/condividi PDF.

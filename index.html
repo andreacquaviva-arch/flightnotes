@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flight Notes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flight Notes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f4e8c">
+<style>
+:root{--bg:#f4f3ef;--fg:#1c1c1a;--mut:#6a6963;--card:#fff;--ac:#1f4e8c;--bd:#d8d6ce;--er:#b3261e;--wa:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#121211;--fg:#ecebe5;--mut:#a09e97;--card:#1d1d1b;--ac:#7fb0ee;--bd:#383733;--er:#ff8a80;--wa:#e8b04a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));max-width:640px;margin:0 auto}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:10px;font-size:16px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.up{text-transform:uppercase}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+button,.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:13px 16px;font-size:16px;font-weight:600;width:100%;display:block;text-align:center}
+@media(prefers-color-scheme:dark){button,.btn{color:#101010}}
+button.s,.btn.s{background:transparent;color:var(--ac);border:1px solid var(--ac);margin-top:8px}
+button:disabled{opacity:.4}input[type=file]{display:none}
+#status{font-size:14px;color:var(--mut);min-height:20px;margin-top:8px}#status.err{color:var(--er)}
+.fl{border-top:1px solid var(--bd);padding-top:6px;margin-top:6px}.fl b{font-size:14px}
+canvas{width:100%;border:1px solid var(--bd);border-radius:6px;background:#fff;margin-top:8px}
+ul{padding-left:18px;margin:8px 0}li{margin-bottom:6px;font-size:15px}li.w{color:var(--wa)}
+.small{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<h1>Flight Notes</h1>
+<div class="card">
+  <h2>1 · OFP</h2>
+  <label class="btn s" for="ofp" style="margin:0">Scegli il PDF dell'OFP</label><input type="file" id="ofp" accept="application/pdf,.pdf">
+  <div id="ofpn" class="small" style="margin-top:6px">nessun file</div>
+</div>
+<div class="card" id="form" hidden>
+  <h2>2 · Dati dall'app crew</h2>
+  <div id="flights"></div>
+  <div class="g2">
+    <div><label for="duty">On Duty (UTC, HH:MM)</label><input id="duty" inputmode="numeric" placeholder="11:35" maxlength="5"></div>
+    <div><label for="stand">Stand primo volo</label><input id="stand" placeholder="15(18)"></div>
+  </div>
+  <label for="fo">FO (nome)</label><input id="fo" class="up" autocomplete="off">
+  <label>Cabin crew (posizione 1–4)</label>
+  <div class="g4"><input id="c1" class="up" placeholder="1"><input id="c2" class="up" placeholder="2"><input id="c3" class="up" placeholder="3"><input id="c4" class="up" placeholder="4"></div>
+  <div class="g2">
+    <div><label for="from">FROM</label><input id="from" placeholder="TLL(1125) / TFS"></div>
+    <div><label for="pwd">PWD</label><input id="pwd"></div>
+  </div>
+  <div style="margin-top:14px"><button id="go">Genera flight notes</button></div>
+</div>
+<div id="status"></div>
+<div class="card" id="result" hidden>
+  <h2>3 · Risultato</h2>
+  <label for="mode">Formato pagina</label>
+  <select id="mode"><option value="full">A4 intera</option><option value="orig">Dimensione originale</option></select>
+  <canvas id="preview"></canvas><div class="small" id="ovf"></div>
+  <ul id="crit"></ul>
+  <button id="save" style="margin-top:10px">Salva / condividi PDF</button>
+</div>
+<div class="small" style="text-align:center;margin-top:16px">Funziona offline. Dati letti solo sul tuo telefono. Meteo e NOTAM provengono dall'OFP: verifica sempre.</div>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="ofp.js"></script><script src="wx.js"></script><script src="plan.js"></script>
+<script src="sheet.js"></script><script src="compose.js"></script><script src="app.js"></script>
+</body>
+</html>
